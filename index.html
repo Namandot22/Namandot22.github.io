@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naman Malhotra | Design Engineer</title>
+<meta name="description" content="Portfolio of Naman Malhotra, Mechanical Design Engineer specialising in CNC/VMC/HMC machine design, SolidWorks, AutoCAD and CATIA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f8fc; --surface:#ffffff; --text:#1c2333; --muted:#5d6881; --accent:#1f6feb; --accent2:#0aa6c2;
+  --border:#e2e7f0; --shadow:0 8px 30px rgba(20,40,90,.08);
+}
+:root[data-theme="dark"]{
+  --bg:#0d1220; --surface:#151c30; --text:#e8ecf6; --muted:#9aa5c0; --accent:#5aa2ff; --accent2:#3cd0e6;
+  --border:#252f4a; --shadow:0 8px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+section{padding:90px 0}
+h2.title{font-size:2rem;text-align:center;margin-bottom:8px}
+h2.title span{color:var(--accent)}
+.sub{text-align:center;color:var(--muted);margin-bottom:48px;font-style:italic}
+
+/* Nav */
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:700;font-size:1.25rem;color:var(--text)}
+.logo b{color:var(--accent)}
+.links{display:flex;gap:6px;align-items:center;list-style:none}
+.links a{color:var(--text);padding:8px 12px;border-radius:8px;font-size:.92rem;font-weight:500}
+.links a:hover,.links a.active{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.icon-btn{background:none;border:1px solid var(--border);color:var(--text);border-radius:8px;width:38px;height:38px;cursor:pointer;font-size:1.05rem}
+#menu{display:none}
+
+/* Hero */
+#home{min-height:100vh;display:flex;align-items:center;padding-top:90px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.2}
+.hero h1 span{color:var(--accent)}
+.role{font-size:1.4rem;margin:14px 0 18px;color:var(--muted)}
+.role b{color:var(--accent2);font-weight:600}
+.cursor{display:inline-block;width:2px;height:1.2em;background:var(--accent2);margin-left:2px;vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p{color:var(--muted);max-width:520px}
+.btn{display:inline-block;padding:12px 26px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:600;border:0;cursor:pointer;font-family:inherit;font-size:.95rem;box-shadow:var(--shadow);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent);box-shadow:none}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0}
+.socials{display:flex;gap:12px}
+.socials a{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:600;font-size:.8rem;transition:.2s}
+.socials a:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.avatar{width:min(320px,80%);aspect-ratio:1;margin:auto;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#fff;font-size:5rem;font-weight:700;box-shadow:var(--shadow);overflow:hidden;position:relative}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* About */
+.about{display:grid;grid-template-columns:.7fr 1.3fr;gap:50px;align-items:center}
+.about .avatar{width:min(260px,70%);font-size:4rem;border-radius:24px}
+.about h3{font-size:1.5rem}
+.about h4{color:var(--accent);font-weight:500;margin-bottom:12px}
+.about p{color:var(--muted);margin-bottom:14px}
+.facts{margin:14px 0 22px;list-style:none}
+.facts li{margin-bottom:4px}.facts b{color:var(--text)}
+
+/* Cards */
+.surface{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.skill-card{padding:24px}
+.skill-card h3{font-size:1.05rem;margin-bottom:14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:.8rem;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-weight:500}
+.bars{max-width:760px;margin:46px auto 0}
+.bar{margin-bottom:16px}
+.bar div.l{display:flex;justify-content:space-between;font-size:.9rem;font-weight:500;margin-bottom:5px}
+.track{height:9px;background:var(--border);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 1.2s ease}
+
+/* Education */
+.edu{padding:28px;max-width:720px;margin:auto}
+.edu h3{font-size:1.2rem}.edu h5{color:var(--accent);font-weight:500;font-size:1rem}
+.edu p{color:var(--muted)}
+
+/* Projects */
+.proj{padding:26px;transition:transform .25s}
+.proj:hover{transform:translateY(-6px)}
+.proj .ico{font-size:2rem;margin-bottom:10px}
+.proj h3{font-size:1.1rem;margin-bottom:6px}
+.proj p{color:var(--muted);font-size:.92rem}
+
+/* Timeline */
+.timeline{max-width:820px;margin:auto;position:relative;padding-left:30px}
+.timeline:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--border)}
+.job{position:relative;padding:24px;margin-bottom:26px}
+.job:before{content:"";position:absolute;left:-30px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.job .when{font-size:.82rem;color:var(--accent2);font-weight:600}
+.job h3{font-size:1.15rem}
+.job h4{font-weight:500;color:var(--muted);font-size:.95rem;margin-bottom:10px}
+.job ul{padding-left:18px;color:var(--muted);font-size:.93rem}
+.job li{margin-bottom:5px}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:34px;max-width:900px;margin:auto}
+.contact .info{padding:30px}
+.contact .info p{margin-bottom:14px;color:var(--muted)}
+.contact .info b{color:var(--text);display:block}
+form{padding:30px;display:flex;flex-direction:column;gap:14px}
+input,textarea{font-family:inherit;font-size:.95rem;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);width:100%}
+input:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+textarea{min-height:120px;resize:vertical}
+
+footer{border-top:1px solid var(--border);padding:34px 0;text-align:center;color:var(--muted);font-size:.9rem}
+footer .socials{justify-content:center;margin-bottom:14px}
+#top{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s}
+#top.show{opacity:1;pointer-events:auto}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:820px){
+  #menu{display:block}
+  .links{position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--border);padding:12px;display:none}
+  .links.open{display:flex}
+  .hero,.about,.contact{grid-template-columns:1fr}
+  .hero .avatar-col{order:-1}
+  .hero{text-align:center}.hero p{margin:auto}.cta,.socials{justify-content:center}
+  section{padding:70px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#home">Naman<b>.</b></a>
+      <ul class="links" id="links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button class="icon-btn" id="theme" aria-label="Toggle theme">🌓</button></li>
+      </ul>
+      <button class="icon-btn" id="menu" aria-label="Menu">☰</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section id="home">
+  <div class="wrap hero">
+    <div>
+      <p style="color:var(--accent);font-weight:600">Hello, I’m</p>
+      <h1>Naman <span>Malhotra</span></h1>
+      <div class="role">I am a <b id="typed"></b><span class="cursor"></span></div>
+      <p>Mechanical design engineer who turns ideas into manufacturable CNC, VMC and HMC machines, with hands-on experience across tooling, project delivery and shop-floor problem solving.</p>
+      <div class="cta">
+        <a class="btn" href="#about">About Me</a>
+        <a class="btn ghost" href="Naman_CV.pdf" target="_blank" rel="noopener">View Resume</a>
+      </div>
+      <div class="socials">
+        <a href="https://github.com/Namandot22" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">GH</a>
+        <a href="https://www.linkedin.com/in/naman-malhotra/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">in</a>
+        <a href="mailto:naman2003malhotra@gmail.com" aria-label="Email" title="Email">✉</a>
+      </div>
+    </div>
+    <div class="avatar-col">
+      <div class="avatar">NM<img src="images/profile.jpg" alt="Naman Malhotra" onerror="this.remove()"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <h2 class="title reveal">About <span>Me</span></h2>
+    <p class="sub reveal">Design with a manufacturing mindset.</p>
+    <div class="about reveal">
+      <div class="avatar">NM<img src="images/profile.jpg" alt="Naman Malhotra" onerror="this.remove()"></div>
+      <div>
+        <h3>I’m Naman</h3>
+        <h4>Design Engineer</h4>
+        <p>I’m a results-oriented Mechanical Engineer with expertise in engineering, project management and design software (AutoCAD, SolidWorks, CATIA), particularly within the automotive industry. I enjoy optimising processes, leading projects and improving operational efficiency.</p>
+        <p>Today I design CNC, VMC and HMC machine assemblies at Jaewoo Machines. Earlier, I worked on grading and packaging machinery and led new product development projects.</p>
+        <ul class="facts">
+          <li><b>Email:</b> naman2003malhotra@gmail.com</li>
+          <li><b>Place:</b> Punjab, India</li>
+        </ul>
+        <a class="btn" href="Naman_CV.pdf" target="_blank" rel="noopener">Resume</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <h2 class="title reveal">Skills &amp; <span>Abilities</span></h2>
+    <p class="sub reveal">Tools and know-how I use every day.</p>
+    <div class="grid reveal">
+      <div class="surface skill-card"><h3>🖥️ Software</h3><div class="tags"><span class="tag">AutoCAD 2D/3D</span><span class="tag">SolidWorks</span><span class="tag">CATIA</span><span class="tag">ARES Commander</span><span class="tag">MS Office</span><span class="tag">ERP</span></div></div>
+      <div class="surface skill-card"><h3>⚙️ Machining</h3><div class="tags"><span class="tag">Lathe</span><span class="tag">Milling</span><span class="tag">Drilling</span><span class="tag">Surface Grinding</span><span class="tag">EDM</span><span class="tag">VMC</span><span class="tag">CNC Wirecut</span></div></div>
+      <div class="surface skill-card"><h3>🛠️ Professional</h3><div class="tags"><span class="tag">Tool &amp; Mould Maintenance</span><span class="tag">Root Cause Analysis</span><span class="tag">5 Whys</span><span class="tag">Fishbone</span><span class="tag">Debugging</span><span class="tag">Uptime Management</span></div></div>
+      <div class="surface skill-card"><h3>🤝 Soft Skills</h3><div class="tags"><span class="tag">Communication</span><span class="tag">Team Collaboration</span><span class="tag">Time Management</span><span class="tag">Adaptability</span><span class="tag">Leadership</span><span class="tag">Strategic Planning</span></div></div>
+    </div>
+    <div class="bars reveal" id="bars">
+      <div class="bar"><div class="l"><span>SolidWorks</span><span>90%</span></div><div class="track"><div class="fill" data-w="90"></div></div></div>
+      <div class="bar"><div class="l"><span>AutoCAD</span><span>90%</span></div><div class="track"><div class="fill" data-w="90"></div></div></div>
+      <div class="bar"><div class="l"><span>Manufacturing Drawings &amp; BOMs</span><span>85%</span></div><div class="track"><div class="fill" data-w="85"></div></div></div>
+      <div class="bar"><div class="l"><span>Project Coordination</span><span>80%</span></div><div class="track"><div class="fill" data-w="80"></div></div></div>
+      <div class="bar"><div class="l"><span>CATIA</span><span>65%</span></div><div class="track"><div class="fill" data-w="65"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="wrap">
+    <h2 class="title reveal">My <span>Education</span></h2>
+    <p class="sub reveal">Education is not the learning of facts, but the training of the mind to think.</p>
+    <div class="surface edu reveal">
+      <h3>Diploma in Mechanical Engineering</h3>
+      <h5>Indo Swiss Training Centre, Chandigarh</h5>
+      <p>2020 – 2023 &nbsp;|&nbsp; First Division, 4760 / 7100 marks</p>
+      <br>
+      <h3>AutoCAD &amp; SolidWorks Certification</h3>
+      <h5>9i Technologies</h5>
+      <p>Nov 2022 – Apr 2023 &nbsp;|&nbsp; Precise 2D/3D design and drafting, advanced 3D modelling and product development.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WORK / PROJECTS -->
+<section id="work">
+  <div class="wrap">
+    <h2 class="title reveal">Projects <span>Made</span></h2>
+    <p class="sub reveal">Hands-on builds from design to fabrication.</p>
+    <div class="grid reveal">
+      <div class="surface proj"><div class="ico">🎯</div><h3>Cannon Model Development</h3><p>3D modelling and assembly of a working cannon model. <em>(Add your description, images or a SolidWorks render here.)</em></p></div>
+      <div class="surface proj"><div class="ico">🔩</div><h3>Blanking Tool Fabrication</h3><p>Design and fabrication of a sheet-metal blanking tool. <em>(Add details: material, tolerances, press tonnage.)</em></p></div>
+      <div class="surface proj"><div class="ico">🧩</div><h3>Three-Plate Mold</h3><p>Design of a three-plate injection mould with runner and gating layout. <em>(Add details and renders.)</em></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <h2 class="title reveal">My <span>Experience</span></h2>
+    <p class="sub reveal">Where I’ve worked and what I’ve delivered.</p>
+    <div class="timeline">
+      <div class="surface job reveal">
+        <span class="when">July 2025 – Present</span>
+        <h3>Design Engineer</h3><h4>Jaewoo Machines Pvt. Ltd, Ludhiana, Punjab</h4>
+        <ul>
+          <li>Design CNC/VMC/HMC machine assemblies and components using AutoCAD and SolidWorks.</li>
+          <li>Prepare manufacturing drawings, BOMs, layouts and material specifications.</li>
+          <li>Coordinate with production for fabrication, assembly and project execution.</li>
+          <li>Perform design analysis, modifications and documentation; manage engineering data through ERP.</li>
+        </ul>
+      </div>
+      <div class="surface job reveal">
+        <span class="when">Sept 2024 – July 2025</span>
+        <h3>Jr. Design Engineer</h3><h4>Molins of India, Mohali, Punjab</h4>
+        <ul>
+          <li>Developed 2D drafts and 3D models for complex industrial machinery, including grading and packaging systems.</li>
+          <li>Contributed to design cycles of apple grading, soap packaging, egg grading and cigarette packaging machines.</li>
+        </ul>
+      </div>
+      <div class="surface job reveal">
+        <span class="when">Aug 2023 – Aug 2024</span>
+        <h3>Assistant Engineer</h3><h4>ALP Nishikawa Pvt. Ltd., Punjab</h4>
+        <ul>
+          <li>Managed 2+ New Product Development projects, delivering on average 15 days ahead of schedule.</li>
+          <li>Chaired cross-functional team meetings across 4 critical manufacturing activities, reducing rejections and machining downtime.</li>
+          <li>Led design and prototyping of two projects from concept to full-scale production.</li>
+          <li>Cut time-to-market by 15% and improved on-time delivery by 20%.</li>
+          <li>Directed 8+ technicians (+15% team performance, +25% protocol adherence) and built a training programme that reduced onboarding time by 30%.</li>
+        </ul>
+      </div>
+      <div class="surface job reveal">
+        <span class="when">Aug 2022 – Sep 2022</span>
+        <h3>Diploma Engineer Trainee</h3><h4>Pritika Industries Pvt. Ltd., Mohali, Punjab</h4>
+        <ul>
+          <li>6-week training in precision manufacturing of tractor components (+3% production accuracy).</li>
+          <li>Used 10+ quality assurance tools, reducing manufacturing defects by 10%.</li>
+          <li>Resolved critical machinery malfunctions, improving efficiency by 6% and cutting downtime by 10%.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <h2 class="title reveal">Get in <span>Touch</span></h2>
+    <p class="sub reveal">Have a project or opportunity in mind? Let’s talk.</p>
+    <div class="contact reveal">
+      <div class="surface info">
+        <h3 style="margin-bottom:16px">Contact info</h3>
+        <p><b>Email</b><a href="mailto:naman2003malhotra@gmail.com">naman2003malhotra@gmail.com</a></p>
+        <p><b>LinkedIn</b><a href="https://www.linkedin.com/in/naman-malhotra/" target="_blank" rel="noopener">linkedin.com/in/naman-malhotra</a></p>
+        <p><b>GitHub</b><a href="https://github.com/Namandot22" target="_blank" rel="noopener">github.com/Namandot22</a></p>
+        <p><b>Location</b>Punjab, India</p>
+      </div>
+      <form class="surface" id="form">
+        <input type="text" id="n" placeholder="Your name" required>
+        <input type="email" id="e" placeholder="Your email" required>
+        <textarea id="m" placeholder="Your message" required></textarea>
+        <button class="btn" type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="socials">
+    <a href="https://github.com/Namandot22" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
+    <a href="https://www.linkedin.com/in/naman-malhotra/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+    <a href="mailto:naman2003malhotra@gmail.com" aria-label="Email">✉</a>
+  </div>
+  © <span id="yr"></span> Naman Malhotra. All rights reserved.
+</footer>
+<button id="top" aria-label="Back to top">↑</button>
+
+<script>
+// Theme
+var root=document.documentElement;
+try{var saved=localStorage.getItem('theme');if(saved)root.dataset.theme=saved;
+else if(matchMedia('(prefers-color-scheme: dark)').matches)root.dataset.theme='dark';}catch(e){}
+document.getElementById('theme').onclick=function(){
+  var t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;
+  try{localStorage.setItem('theme',t)}catch(e){}
+};
+// Mobile menu
+var links=document.getElementById('links');
+document.getElementById('menu').onclick=function(){links.classList.toggle('open')};
+links.addEventListener('click',function(e){if(e.target.tagName==='A')links.classList.remove('open')});
+// Typed text
+var roles=['Design Engineer','CAD / SolidWorks Specialist','Machine Designer','NPD Project Coordinator'];
+var ri=0,ci=0,del=false,el=document.getElementById('typed');
+(function tick(){
+  var w=roles[ri];
+  el.textContent=w.slice(0,ci);
+  if(!del&&ci===w.length){del=true;return setTimeout(tick,1400)}
+  if(del&&ci===0){del=false;ri=(ri+1)%roles.length}
+  ci+=del?-1:1;setTimeout(tick,del?40:80);
+})();
+// Reveal + skill bars
+var io=new IntersectionObserver(function(es){es.forEach(function(x){
+  if(x.isIntersecting){x.target.classList.add('in');
+    x.target.querySelectorAll&&x.target.querySelectorAll('.fill').forEach(function(f){f.style.width=f.dataset.w+'%'});
+    io.unobserve(x.target)}})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(function(r){io.observe(r)});
+// Active link + back to top
+var secs=[].slice.call(document.querySelectorAll('main section')),anchors=[].slice.call(document.querySelectorAll('.links a'));
+var topBtn=document.getElementById('top');
+addEventListener('scroll',function(){
+  var y=scrollY+100,cur='home';
+  secs.forEach(function(s){if(s.offsetTop<=y)cur=s.id});
+  anchors.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+cur)});
+  topBtn.classList.toggle('show',scrollY>500);
+});
+topBtn.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+// Contact form (static site: opens the visitor's email app)
+document.getElementById('form').onsubmit=function(e){
+  e.preventDefault();
+  var n=document.getElementById('n').value,em=document.getElementById('e').value,m=document.getElementById('m').value;
+  location.href='mailto:naman2003malhotra@gmail.com?subject='+encodeURIComponent('Portfolio message from '+n)+
+    '&body='+encodeURIComponent(m+'\n\n— '+n+' ('+em+')');
+};
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
